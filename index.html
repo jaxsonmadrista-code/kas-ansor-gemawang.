@@ -12,10 +12,8 @@
       --nu-800: #065f46;
       --nu-700: #047857;
       --nu-600: #059669;
-      --nu-100: #d1fae5;
       --nu-50: #ecfdf5;
       --gold: #fbbf24;
-      --gold-dark: #d97706;
       --bg: #f1f5f9;
       --text: #1e293b;
       --muted: #64748b;
@@ -25,19 +23,17 @@
     body { background: var(--bg); color: var(--text); line-height: 1.5; }
     .hidden { display: none !important; }
 
-    /* Toast */
     #toast-container { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
     .toast { padding: 12px 16px; border-radius: 12px; color: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.18); background: var(--nu-800); }
     .toast.error { background: #dc2626; }
 
-    /* Login Screen */
     .login-bg {
       min-height: 100vh;
       background: linear-gradient(135deg, var(--nu-dark) 0%, var(--nu-900) 55%, var(--nu-800) 100%);
-      display: flex; align-items: center; justify-content: center; padding: 20px;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .login-card {
-      width: 100%; max-width: 920px; background: #fff; border-radius: 24px;
+      width: 100%; max-width: 900px; background: #fff; border-radius: 22px;
       overflow: hidden; display: grid; grid-template-columns: 1fr 1.25fr;
       box-shadow: 0 25px 50px rgba(0,0,0,0.35);
     }
@@ -45,52 +41,51 @@
 
     .login-left {
       background: linear-gradient(160deg, var(--nu-900), var(--nu-dark));
-      color: #fff; padding: 36px 30px; display: flex; flex-direction: column; justify-content: space-between;
+      color: #fff; padding: 28px 26px; display: flex; flex-direction: column; justify-content: space-between;
     }
     .brand-badge {
-      display: inline-flex; align-items: center; gap: 12px;
+      display: inline-flex; align-items: center; gap: 10px;
       background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
-      padding: 10px 14px; border-radius: 16px; margin-bottom: 24px;
+      padding: 8px 12px; border-radius: 14px; margin-bottom: 18px;
     }
-    .brand-badge svg { width: 36px; height: 36px; color: var(--gold); flex-shrink: 0; }
+    .brand-badge svg { width: 32px; height: 32px; color: var(--gold); flex-shrink: 0; }
     .brand-sub { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; display: block; }
-    .brand-title { font-size: 14px; font-weight: 800; color: #fff; display: block; }
-    .login-left h1 { font-size: 26px; font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+    .brand-title { font-size: 13px; font-weight: 800; color: #fff; display: block; }
+    .login-left h1 { font-size: 24px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
     .login-left h1 span { color: var(--gold); }
-    .login-left p { font-size: 13.5px; color: #cbd5e1; }
-    .login-notes { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 12px; color: #a7f3d0; display: flex; flex-direction: column; gap: 8px; }
+    .login-left p { font-size: 13px; color: #cbd5e1; }
+    .login-notes { margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 12px; color: #a7f3d0; display: flex; flex-direction: column; gap: 6px; }
 
-    .login-right { padding: 36px 32px; display: flex; flex-direction: column; justify-content: center; }
-    .login-right h2 { font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
-    .login-right > p { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+    .login-right { padding: 28px 28px; display: flex; flex-direction: column; justify-content: center; }
+    .login-right h2 { font-size: 20px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .login-right > p { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
 
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #475569; margin-bottom: 6px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #475569; margin-bottom: 5px; }
     .form-control {
-      width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px;
-      font-size: 14px; outline: none; transition: 0.2s;
+      width: 100%; padding: 10px 13px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-size: 13.5px; outline: none; transition: 0.2s;
     }
     .form-control:focus { border-color: var(--nu-600); box-shadow: 0 0 0 3px rgba(5,150,105,0.15); }
 
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
     @media (max-width: 480px) { .btn-row { grid-template-columns: 1fr; } }
 
     .btn {
-      padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
       cursor: pointer; border: none; transition: 0.2s; text-align: center;
     }
     .btn-primary { background: var(--nu-700); color: #fff; }
     .btn-primary:hover { background: var(--nu-800); }
     .btn-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .btn-amber:hover { background: #fde68a; }
-    .btn-guest { width: 100%; background: #f1f5f9; color: #1e293b; border: 1.5px solid #cbd5e1; margin-top: 4px; }
+    .btn-guest { width: 100%; background: #f1f5f9; color: #1e293b; border: 1.5px solid #cbd5e1; }
     .btn-guest:hover { background: var(--nu-50); border-color: var(--nu-600); color: var(--nu-900); }
 
-    .divider { text-align: center; margin: 20px 0 14px; position: relative; }
+    .divider { text-align: center; margin: 16px 0 12px; position: relative; }
     .divider::before { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; background: var(--border); }
-    .divider span { position: relative; background: #fff; padding: 0 12px; font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+    .divider span { position: relative; background: #fff; padding: 0 10px; font-size: 10.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
 
-    /* Dashboard */
     header.topbar { background: var(--nu-900); color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 30; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
     .topbar-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .topbar-brand { display: flex; align-items: center; gap: 12px; }
@@ -171,3 +166,6 @@
           </div>
           <div class="form-group">
             <label>Kata Sandi</label>
+            <input type="password" id="password-input" class="form-control" required minlength="6" placeholder="Minimal 6 karakter" />
+          </div>
+          <div class="btn-row">
