@@ -4,172 +4,170 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sistem Kas GP Ansor & Banser - Dusun Gemawang</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com"></script>
   <script src="https://cloudflare.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            nu: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              200: '#a7f3d0',
-              500: '#10b981',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-              950: '#022c22',
-            },
-            gold: {
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-            }
-          }
-        }
-      }
-    }
-  </script>
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #f3f7f5;
+    :root {
+      --nu-dark: #022c22;
+      --nu-900: #064e3b;
+      --nu-800: #065f46;
+      --nu-700: #047857;
+      --nu-600: #059669;
+      --nu-100: #d1fae5;
+      --nu-50: #ecfdf5;
+      --gold: #fbbf24;
+      --gold-dark: #d97706;
+      --bg: #f1f5f9;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
     }
-    h1, h2, h3, .font-display {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    .hidden { display: none !important; }
+
+    /* Toast */
+    #toast-container { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; max-width: 340px; }
+    .toast { padding: 12px 16px; border-radius: 12px; color: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.18); background: var(--nu-800); }
+    .toast.error { background: #dc2626; }
+
+    /* Login Screen */
+    .login-bg {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--nu-dark) 0%, var(--nu-900) 55%, var(--nu-800) 100%);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
     }
-    .nu-pattern {
-      background-color: #064e3b;
-      background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px),
-                        radial-gradient(rgba(16, 185, 129, 0.15) 1px, #064e3b 1px);
-      background-size: 28px 28px;
-      background-position: 0 0, 14px 14px;
+    .login-card {
+      width: 100%; max-width: 920px; background: #fff; border-radius: 24px;
+      overflow: hidden; display: grid; grid-template-columns: 1fr 1.25fr;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35);
     }
+    @media (max-width: 768px) { .login-card { grid-template-columns: 1fr; } }
+
+    .login-left {
+      background: linear-gradient(160deg, var(--nu-900), var(--nu-dark));
+      color: #fff; padding: 36px 30px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .brand-badge {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      padding: 10px 14px; border-radius: 16px; margin-bottom: 24px;
+    }
+    .brand-badge svg { width: 36px; height: 36px; color: var(--gold); flex-shrink: 0; }
+    .brand-sub { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; display: block; }
+    .brand-title { font-size: 14px; font-weight: 800; color: #fff; display: block; }
+    .login-left h1 { font-size: 26px; font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+    .login-left h1 span { color: var(--gold); }
+    .login-left p { font-size: 13.5px; color: #cbd5e1; }
+    .login-notes { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 12px; color: #a7f3d0; display: flex; flex-direction: column; gap: 8px; }
+
+    .login-right { padding: 36px 32px; display: flex; flex-direction: column; justify-content: center; }
+    .login-right h2 { font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .login-right > p { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #475569; margin-bottom: 6px; }
+    .form-control {
+      width: 100%; padding: 11px 14px; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      font-size: 14px; outline: none; transition: 0.2s;
+    }
+    .form-control:focus { border-color: var(--nu-600); box-shadow: 0 0 0 3px rgba(5,150,105,0.15); }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    @media (max-width: 480px) { .btn-row { grid-template-columns: 1fr; } }
+
+    .btn {
+      padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      cursor: pointer; border: none; transition: 0.2s; text-align: center;
+    }
+    .btn-primary { background: var(--nu-700); color: #fff; }
+    .btn-primary:hover { background: var(--nu-800); }
+    .btn-amber { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .btn-amber:hover { background: #fde68a; }
+    .btn-guest { width: 100%; background: #f1f5f9; color: #1e293b; border: 1.5px solid #cbd5e1; margin-top: 4px; }
+    .btn-guest:hover { background: var(--nu-50); border-color: var(--nu-600); color: var(--nu-900); }
+
+    .divider { text-align: center; margin: 20px 0 14px; position: relative; }
+    .divider::before { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1px; background: var(--border); }
+    .divider span { position: relative; background: #fff; padding: 0 12px; font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; }
+
+    /* Dashboard */
+    header.topbar { background: var(--nu-900); color: #fff; padding: 14px 20px; position: sticky; top: 0; z-index: 30; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .topbar-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .topbar-brand { display: flex; align-items: center; gap: 12px; }
+    .topbar-brand svg { width: 32px; height: 32px; color: var(--gold); flex-shrink: 0; }
+    .topbar-brand h1 { font-size: 16px; font-weight: 800; }
+    .badge-role { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 99px; background: rgba(251,191,36,0.2); color: var(--gold); font-weight: 700; margin-top: 2px; }
+    .topbar-actions { display: flex; gap: 8px; }
+    .btn-pdf { background: var(--gold); color: var(--nu-dark); padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 800; border: none; cursor: pointer; }
+    .btn-out { background: rgba(255,255,255,0.12); color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; border: 1px solid rgba(255,255,255,0.15); cursor: pointer; }
+
+    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 20px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 850px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } }
+
+    .stat-card { background: #fff; padding: 20px; border-radius: 18px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+    .stat-card.main { background: linear-gradient(135deg, var(--nu-800), var(--nu-dark)); color: #fff; border: none; }
+    .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .stat-card.main .stat-label { color: #a7f3d0; }
+    .stat-val { font-size: 22px; font-weight: 800; margin-top: 6px; }
+    .stat-card.main .stat-val { color: var(--gold); font-size: 24px; }
+    .text-green { color: #059669; }
+    .text-red { color: #e11d48; }
+    .text-amber { color: #d97706; }
+
+    .panel { background: #fff; padding: 22px; border-radius: 18px; border: 1px solid var(--border); }
+    .panel h3 { font-size: 16px; font-weight: 800; margin-bottom: 14px; color: #0f172a; }
+    .tx-grid { display: grid; grid-template-columns: 1.1fr 1.1fr 1.1fr 1.8fr auto; gap: 10px; }
+    @media (max-width: 850px) { .tx-grid { grid-template-columns: 1fr; } }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+    th { background: #f8fafc; padding: 12px 14px; font-size: 11px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
+    td { padding: 12px 14px; border-bottom: 1px solid #f1f5f9; }
+    .pill { padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .pill-masuk { background: #d1fae5; color: #065f46; }
+    .pill-keluar { background: #ffe4e6; color: #be123c; }
+    .pill-titipan { background: #fef3c7; color: #92400e; }
+    .btn-del { background: #ffe4e6; color: #e11d48; border: none; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
-<body class="text-slate-800 antialiased">
+<body>
 
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4"></div>
+  <div id="toast-container"></div>
 
   <!-- HALAMAN LOGIN -->
-  <div id="login-screen" class="min-h-screen nu-pattern flex items-center justify-center p-4">
-    <div class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-      <div class="lg:col-span-5 bg-gradient-to-br from-nu-900 via-nu-800 to-nu-950 text-white p-8 flex flex-col justify-between">
+  <div id="login-screen" class="login-bg">
+    <div class="login-card">
+      <div class="login-left">
         <div>
-          <div class="inline-flex items-center gap-3 bg-white/10 border border-white/15 px-3.5 py-2 rounded-2xl mb-6">
-            <svg class="w-9 h-9 text-gold-400 shrink-0" viewBox="0 0 64 64" fill="none">
-              <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <div class="brand-badge">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="3" stroke-dasharray="5 3"/>
               <path d="M32 7L36.5 21H51L39.2 29.5L43.7 43.5L32 35L20.3 43.5L24.8 29.5L13 21H27.5L32 7Z" fill="currentColor"/>
             </svg>
             <div>
-              <span class="block text-[10px] uppercase tracking-widest text-gold-400 font-bold">Keuangan Digital Online</span>
-              <span class="block text-sm font-bold text-white">PR GP ANSOR & BANSER</span>
+              <span class="brand-sub">Keuangan Digital Online</span>
+              <span class="brand-title">PR GP ANSOR & BANSER</span>
             </div>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-3">Kas Selapanan <span class="text-gold-400">Dusun Gemawang</span></h1>
-          <p class="text-nu-100/85 text-sm leading-relaxed">Transparansi kas selapanan, titipan iuran, donasi, dan laporan keuangan kader Ansor & Banser Dusun Gemawang.</p>
+          <h1>Kas Selapanan <span>Dusun Gemawang</span></h1>
+          <p>Transparansi kas selapanan, titipan iuran, donasi, dan laporan keuangan kader Ansor & Banser Dusun Gemawang.</p>
         </div>
-        <div class="pt-4 border-t border-white/15 text-xs text-nu-200 space-y-2 mt-6">
-          <div class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-gold-400"></i><span>Bendahara dilindungi Verifikasi Email</span></div>
-          <div class="flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-emerald-400"></i><span>Pantau saldo online lewat Mode Tamu</span></div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-7 p-8 flex flex-col justify-center">
-        <h2 class="text-2xl font-bold text-slate-900 mb-1">Masuk ke Aplikasi Kas</h2>
-        <p class="text-sm text-slate-500 mb-6">Masuk sebagai Bendahara untuk mencatat kas atau Anggota untuk melihat laporan.</p>
-
-        <form id="bendahara-login-form" class="space-y-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email Bendahara</label>
-            <input type="email" id="email-input" required placeholder="bendahara@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nu-600 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kata Sandi</label>
-            <input type="password" id="password-input" required minlength="6" placeholder="Minimal 6 karakter" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-nu-600 focus:outline-none" />
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-            <button type="submit" id="btn-login" class="w-full py-2.5 px-4 rounded-xl bg-nu-700 hover:bg-nu-800 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
-              <i data-lucide="log-in" class="w-4 h-4"></i> Masuk Bendahara
-            </button>
-            <button type="button" id="btn-register" class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-semibold text-sm transition flex items-center justify-center gap-2">
-              <i data-lucide="user-plus" class="w-4 h-4"></i> Daftar & Verifikasi Email
-            </button>
-          </div>
-        </form>
-
-        <div class="relative my-6 text-center">
-          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
-          <span class="relative bg-white px-3 text-xs text-slate-400 uppercase font-semibold">Atau Akses Anggota</span>
-        </div>
-
-        <button type="button" id="btn-guest" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition flex items-center justify-center gap-2">
-          <i data-lucide="eye" class="w-4 h-4 text-nu-700"></i> Masuk Sebagai Anggota / Tamu (Lihat Laporan)
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- DASHBOARD UTAMA -->
-  <div id="dashboard-screen" class="hidden min-h-screen flex flex-col">
-    <header class="bg-nu-900 text-white shadow-lg sticky top-0 z-30">
-      <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <svg class="w-8 h-8 text-gold-400" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="32" r="29" stroke="currentColor" stroke-width="2.5"/>
-            <path d="M32 7L36.5 21H51L39.2 29.5L43.7 43.5L32 35L20.3 43.5L24.8 29.5L13 21H27.5L32 7Z" fill="currentColor"/>
-          </svg>
-          <div>
-            <h1 class="text-base sm:text-lg font-bold leading-tight">Kas Ansor & Banser Gemawang</h1>
-            <span id="role-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 font-semibold">Mode Tamu</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-export-pdf" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold flex items-center gap-1.5 transition">
-            <i data-lucide="download" class="w-4 h-4"></i> <span class="hidden sm:inline">Unduh PDF</span>
-          </button>
-          <button id="btn-logout" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 transition">
-            <i data-lucide="log-out" class="w-4 h-4"></i> Keluar
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main id="pdf-report-container" class="max-w-6xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-gradient-to-br from-nu-800 to-nu-950 text-white p-5 rounded-2xl shadow">
-          <p class="text-xs text-nu-200 uppercase font-semibold">Total Saldo Kas</p>
-          <h2 id="stat-saldo" class="text-2xl font-extrabold text-gold-400 mt-1">Rp 0</h2>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-          <p class="text-xs text-slate-500 uppercase font-semibold">Total Pemasukan</p>
-          <h2 id="stat-masuk" class="text-xl font-bold text-emerald-600 mt-1">Rp 0</h2>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-          <p class="text-xs text-slate-500 uppercase font-semibold">Total Pengeluaran</p>
-          <h2 id="stat-keluar" class="text-xl font-bold text-rose-600 mt-1">Rp 0</h2>
-        </div>
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-          <p class="text-xs text-slate-500 uppercase font-semibold">Titipan Iuran</p>
-          <h2 id="stat-titipan" class="text-xl font-bold text-amber-600 mt-1">Rp 0</h2>
+        <div class="login-notes">
+          <span>✓ Akses Bendahara dilindungi Verifikasi Email Gmail</span>
+          <span>✓ Anggota dapat memantau saldo online via Mode Tamu</span>
         </div>
       </div>
 
-      <div id="bendahara-panel" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-nu-200">
-        <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-          <i data-lucide="plus-circle" class="w-5 h-5 text-nu-700"></i> Catat Transaksi Kas Baru
-        </h3>
-        <form id="tx-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <input type="date" id="tx-date" required class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          <select id="tx-type" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">
-            <option value="masuk">Kas Masuk (+)</option>
+      <div class="login-right">
+        <h2>Masuk ke Aplikasi Kas</h2>
+        <p>Masuk sebagai Bendahara untuk mencatat kas atau Anggota untuk melihat laporan.</p>
+
+        <form id="bendahara-login-form">
+          <div class="form-group">
+            <label>Email Bendahara</label>
+            <input type="email" id="email-input" class="form-control" required placeholder="bendahara@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>Kata Sandi</label>
